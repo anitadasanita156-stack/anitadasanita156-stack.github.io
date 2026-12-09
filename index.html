@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RUPAM DAS OFFICIAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUPAM DAS OFFICIAL</title>
 <meta name="description" content="Welcome to Rupam Das Official. Explore Android apps, websites, creative projects, photo editing and music production.">
 <meta name="theme-color" content="#090909"><style>
 :root {
@@ -168,6 +169,8 @@ h1 span {
     letter-spacing: 2px;
     box-shadow: 0 8px 30px #d8b77a22;
     transition: .35s;
+    border: none;
+    cursor: pointer;
 }
 
 .button:hover {
@@ -200,8 +203,7 @@ section {
     margin-bottom: 42px;
 }
 
-.about-box,
-.app-card {
+.about-box {
     max-width: 850px;
     margin: auto;
     padding: 45px 32px;
@@ -220,8 +222,7 @@ section {
     font-size: 16px;
 }
 
-.about-box p,
-.app-card p {
+.about-box p {
     color: var(--muted);
     line-height: 2;
     font-size: 14px;
@@ -256,36 +257,6 @@ section {
 .skill-list span:hover {
     background: #d8b77a18;
     border-color: var(--gold);
-}
-
-.app-card {
-    max-width: 530px;
-    transition: .35s;
-}
-
-.app-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--gold);
-}
-
-.app-icon {
-    width: 90px;
-    height: 90px;
-    margin: 0 auto 24px;
-    border-radius: 19px;
-    background: linear-gradient(135deg, #96703c, #e5c58d);
-    display: grid;
-    place-items: center;
-    font-size: 35px;
-    font-weight: 900;
-    color: #17120a;
-    box-shadow: 0 0 35px #d8b77a22;
-}
-
-.app-card h3 {
-    font-size: 23px;
-    margin-bottom: 13px;
-    letter-spacing: 2px;
 }
 
 .portfolio-grid,
@@ -351,12 +322,131 @@ footer {
     color: var(--gold-light);
 }
 
-/* Full screen photo viewer */
+/* APPS POPUP */
+
+.apps-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(14px);
+}
+
+.apps-modal.active {
+    display: flex;
+    animation: fadeIn .25s ease;
+}
+
+.apps-modal-content {
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 40px 25px;
+    background: linear-gradient(145deg, #17140f, #090909);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 20px 80px #000;
+    animation: popupIn .3s ease;
+}
+
+.apps-modal-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.apps-modal-title span {
+    color: var(--gold);
+}
+
+.apps-modal-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.apps-close {
+    position: absolute;
+    top: 13px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #d8b77a18;
+    color: var(--gold-light);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.app-card {
+    max-width: 530px;
+    margin: auto;
+    padding: 30px 22px;
+    background: linear-gradient(145deg, #ffffff08, #ffffff02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    transition: .35s;
+}
+
+.app-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.app-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #96703c, #e5c58d);
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    font-weight: 900;
+    color: #17120a;
+    box-shadow: 0 0 35px #d8b77a22;
+}
+
+.app-card h3 {
+    font-size: 23px;
+    margin-bottom: 13px;
+    letter-spacing: 2px;
+}
+
+.app-card p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* FULL SCREEN PHOTO VIEWER */
 
 .lightbox {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 3000;
     display: none;
     justify-content: center;
     align-items: center;
@@ -429,8 +519,7 @@ footer {
         padding: 65px 20px;
     }
 
-    .about-box,
-    .app-card {
+    .about-box {
         padding: 32px 20px;
     }
 
@@ -453,6 +542,10 @@ footer {
         max-width: 100%;
         max-height: 80vh;
     }
+
+    .apps-modal-content {
+        padding: 42px 16px 25px;
+    }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -463,16 +556,17 @@ footer {
     }
 }
 </style></head><body><div class="background"></div><header>
-    <div class="logo">RUPAM DAS <span>OFFICIAL</span></div>
-    <nav>
-        <a href="#about">ABOUT</a>
-        <a href="#apps">APPS</a>
-        <a href="#portfolio">PORTFOLIO</a>
-        <a href="#gallery">GALLERY</a>
-    </nav>
-</header><main><div class="hero">
-    <img src="file_00000000320881fa9e71172e1c3fde5f.png"
-         class="profile-photo" alt="Rupam Das"><div class="badge">OFFICIAL DEVELOPER WEBSITE</div>
+    <div class="logo">RUPAM DAS <span>OFFICIAL</span></div><nav>
+    <a href="#about">ABOUT</a>
+    <a href="#" class="open-apps">APPS</a>
+    <a href="#portfolio">PORTFOLIO</a>
+    <a href="#gallery">GALLERY</a>
+</nav>
+
+</header><main><div class="hero"><img src="file_00000000320881fa9e71172e1c3fde5f.png"
+     class="profile-photo" alt="Rupam Das">
+
+<div class="badge">OFFICIAL DEVELOPER WEBSITE</div>
 
 <h1>WELCOME TO<br><span>RUPAM DAS</span></h1>
 
@@ -481,11 +575,13 @@ footer {
     DIGITAL CREATIONS. EVERYTHING IN ONE PLACE.
 </p>
 
-<a href="#apps" class="button">EXPLORE MY APPS</a>
+<a href="#" class="button open-apps">EXPLORE MY APPS</a>
 
-</div><section class="about-section" id="about">
-    <div class="about-box">
-        <h2 class="section-title">ABOUT <span>ME</span></h2>    <h3>
+</div><section class="about-section" id="about"><div class="about-box">
+
+    <h2 class="section-title">ABOUT <span>ME</span></h2>
+
+    <h3>
         RUPAM DAS<br>
         Android App Developer • Web Developer<br>
         Photo Editor • Video Editor<br>
@@ -512,31 +608,16 @@ footer {
         <span>Song Composition</span>
         <span>Complete Song Creation</span>
     </div>
+
 </div>
 
-</section><section id="apps">
-    <h2 class="section-title">MY <span>APPLICATIONS</span></h2>
-    <p class="section-subtitle">Explore my Android application</p><div class="app-card">
-    <div class="app-icon">AI</div>
+</section><section class="portfolio-section" id="portfolio"><h2 class="section-title">MY <span>CREATIVE PORTFOLIO</span></h2>
 
-    <h3>APP IDENTIFIER</h3>
+<p class="section-subtitle">
+    A Collection of My Work, Creativity & Moments
+</p>
 
-    <p>
-        DISCOVER AND EXPLORE THE APPLICATIONS
-        INSTALLED ON YOUR ANDROID DEVICE.
-    </p>
-
-    <a href="https://github.com/anitadasanita156-stack/App-Identifier/releases/download/v1.0/app-debug.apk"
-       class="button">
-        DOWNLOAD APK
-    </a>
-</div>
-
-</section><section class="portfolio-section" id="portfolio">
-    <h2 class="section-title">MY <span>CREATIVE PORTFOLIO</span></h2>
-    <p class="section-subtitle">
-        A Collection of My Work, Creativity & Moments
-    </p><div class="portfolio-grid">
+<div class="portfolio-grid">
 
     <div class="portfolio-card">
         <img src="1796483864008.jpg" alt="Rupam Das Portfolio Photo 1" class="clickable-photo">
@@ -560,9 +641,11 @@ footer {
 
 </div>
 
-</section><section class="photo-gallery" id="gallery">
-    <h2 class="section-title">MY <span>PHOTO GALLERY</span></h2>
-    <p class="section-subtitle">A glimpse into my personal collection</p><div class="photo-grid">
+</section><section class="photo-gallery" id="gallery"><h2 class="section-title">MY <span>PHOTO GALLERY</span></h2>
+
+<p class="section-subtitle">A glimpse into my personal collection</p>
+
+<div class="photo-grid">
 
     <div class="gallery-card">
         <img src="20261204_104805.jpg" alt="Rupam Das Gallery Photo 1" class="clickable-photo">
@@ -579,12 +662,75 @@ footer {
 </section></main><footer>
     © 2026 RUPAM DAS OFFICIAL<br>
     <span class="footer-name">DEVELOPED BY RUPAM DAS</span>
-</footer><div class="lightbox" id="lightbox" role="dialog"
-     aria-modal="true" aria-label="Enlarged photo">
-    <button class="lightbox-close" id="lightboxClose"
-            type="button" aria-label="Close image">&times;</button>
-    <img src="" alt="Enlarged photo" id="lightboxImage">
+</footer><!-- APPS POPUP --><div class="apps-modal" id="appsModal" role="dialog"
+     aria-modal="true" aria-label="My Applications"><div class="apps-modal-content">
+
+    <button class="apps-close" id="appsClose"
+            type="button" aria-label="Close apps">&times;</button>
+
+    <h2 class="apps-modal-title">MY <span>APPLICATIONS</span></h2>
+
+    <p class="apps-modal-subtitle">
+        EXPLORE MY ANDROID APPLICATIONS
+    </p>
+
+    <div class="app-card">
+
+        <div class="app-icon">AI</div>
+
+        <h3>APP IDENTIFIER</h3>
+
+        <p>
+            DISCOVER AND EXPLORE THE APPLICATIONS
+            INSTALLED ON YOUR ANDROID DEVICE.
+        </p>
+
+        <a href="https://github.com/anitadasanita156-stack/App-Identifier/releases/download/v1.0/app-debug.apk"
+           class="button">
+            DOWNLOAD APK
+        </a>
+
+    </div>
+
+</div>
+
+</div><!-- FULL SCREEN PHOTO VIEWER --><div class="lightbox" id="lightbox" role="dialog"
+     aria-modal="true" aria-label="Enlarged photo"><button class="lightbox-close" id="lightboxClose"
+        type="button" aria-label="Close image">&times;</button>
+
+<img src="" alt="Enlarged photo" id="lightboxImage">
+
 </div><script>
+
+/* APPS POPUP */
+
+const appsModal = document.getElementById("appsModal");
+const appsClose = document.getElementById("appsClose");
+
+document.querySelectorAll(".open-apps").forEach(function(link) {
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
+        appsModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+        appsClose.focus();
+    });
+});
+
+function closeApps() {
+    appsModal.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+appsClose.addEventListener("click", closeApps);
+
+appsModal.addEventListener("click", function(event) {
+    if (event.target === appsModal) {
+        closeApps();
+    }
+});
+
+/* PHOTO VIEWER */
+
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const closeButton = document.getElementById("lightboxClose");
@@ -613,10 +759,19 @@ lightbox.addEventListener("click", function(event) {
     }
 });
 
+/* ESCAPE KEY */
+
 document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape" && lightbox.classList.contains("active")) {
-        closeLightbox();
+    if (event.key === "Escape") {
+        if (appsModal.classList.contains("active")) {
+            closeApps();
+        }
+
+        if (lightbox.classList.contains("active")) {
+            closeLightbox();
+        }
     }
 });
+
 </script></body>
 </html>
