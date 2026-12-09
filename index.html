@@ -1,21 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>RUPAM DAS OFFICIAL</title>
-<meta name="description" content="Official portfolio of Rupam Das - Android App Developer, Web Developer, Photo Editor, Video Editor and Music Producer.">
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RUPAM DAS OFFICIAL</title>
+<meta name="description" content="Welcome to Rupam Das Official. Explore Android apps, websites, creative projects, photo editing and music production.">
+<meta name="theme-color" content="#090909"><style>
 :root {
-    --bg: #050914;
-    --card: rgba(255,255,255,0.045);
-    --border: rgba(91,190,255,0.22);
-    --blue: #38bdf8;
-    --light: #8bdcff;
-    --muted: #a8b6ca;
-    --white: #ffffff;
+    --bg: #090909;
+    --bg-soft: #11110f;
+    --card: rgba(255,255,255,0.035);
+    --gold: #d8b77a;
+    --gold-light: #f4dfb0;
+    --bronze: #987344;
+    --text: #f7f2e9;
+    --muted: #aaa397;
+    --border: rgba(216,183,122,0.22);
 }
 
 * {
@@ -31,163 +29,209 @@ html {
 body {
     font-family: Arial, sans-serif;
     background: var(--bg);
-    color: var(--white);
+    color: var(--text);
     overflow-x: hidden;
+    line-height: 1.7;
 }
 
 .background {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: -2;
     background:
-        radial-gradient(ellipse at 15% 15%, #07366a 0%, transparent 40%),
-        radial-gradient(ellipse at 85% 65%, #10245a 0%, transparent 40%),
-        linear-gradient(145deg, #050914, #081326 55%, #050914);
+        radial-gradient(ellipse at 15% 5%, #8b69301c, transparent 38%),
+        radial-gradient(ellipse at 90% 65%, #5b45231c, transparent 40%),
+        #090909;
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff04 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
 header {
-    padding: 22px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 19px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,.09);
-    background: rgba(5,9,20,.75);
-    backdrop-filter: blur(15px);
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9,9,9,0.88);
+    backdrop-filter: blur(20px);
 }
 
 .logo {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 900;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
 }
 
-.logo span,
-.section-title span,
-.hero h1 span,
-.about-box h2 span,
-.portfolio-section h2 span {
-    color: var(--blue);
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold-light);
 }
 
 .hero {
-    min-height: 82vh;
+    min-height: 85vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 70px 20px;
+    padding: 85px 20px;
 }
 
 .profile-photo {
-    width: 115px;
-    height: 115px;
+    width: 125px;
+    height: 125px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid var(--blue);
     padding: 4px;
-    margin-bottom: 25px;
-    box-shadow: 0 0 35px #168fff55;
+    border: 2px solid var(--gold);
+    margin-bottom: 28px;
+    box-shadow: 0 0 45px #d8b77a22;
 }
 
 .badge {
     border: 1px solid var(--border);
-    color: var(--light);
-    background: rgba(56,189,248,.08);
-    padding: 11px 22px;
+    color: var(--gold-light);
+    padding: 9px 22px;
     border-radius: 30px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
+    letter-spacing: 3px;
+    margin-bottom: 27px;
+    background: #d8b77a09;
 }
 
-.hero h1 {
-    font-size: clamp(38px, 8vw, 76px);
+h1 {
+    font-size: clamp(40px, 9vw, 82px);
     font-weight: 900;
     line-height: 1.12;
-    letter-spacing: -1px;
+    letter-spacing: -2px;
 }
 
-.hero h1 span {
-    text-shadow: 0 0 35px #168fff66;
+h1 span {
+    background: linear-gradient(110deg, #a67c43, #f4dfb0, #c49b5c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero p {
     color: var(--muted);
-    margin-top: 22px;
-    line-height: 1.8;
+    margin-top: 24px;
     max-width: 580px;
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 1px;
 }
 
 .button {
     display: inline-block;
-    margin-top: 30px;
-    padding: 16px 30px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #087dff, #35caff);
-    color: white;
+    margin-top: 32px;
+    padding: 15px 32px;
+    border-radius: 5px;
+    background: linear-gradient(115deg, #a67c43, #f0d9a5, #b58b50);
+    color: #17120a;
     text-decoration: none;
     font-weight: 900;
-    letter-spacing: 1px;
-    box-shadow: 0 8px 30px #168fff44;
-    transition: .3s;
+    font-size: 12px;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 30px #d8b77a22;
+    transition: .35s;
 }
 
 .button:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 38px #168fff77;
+    box-shadow: 0 12px 35px #d8b77a44;
 }
 
 section {
-    padding: 75px 7%;
-    scroll-margin-top: 25px;
+    padding: 85px 7%;
+    scroll-margin-top: 85px;
 }
 
 .section-title {
     text-align: center;
-    font-size: clamp(27px, 5vw, 36px);
+    font-size: clamp(28px, 5vw, 40px);
     font-weight: 900;
-    margin-bottom: 38px;
     letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: var(--gold);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 42px;
 }
 
 .about-box,
 .app-card {
     max-width: 850px;
     margin: auto;
-    padding: 42px 30px;
-    background: var(--card);
+    padding: 45px 32px;
+    background: linear-gradient(145deg, #ffffff08, #ffffff02);
     border: 1px solid var(--border);
-    border-radius: 25px;
+    border-radius: 8px;
     text-align: center;
+    box-shadow: 0 25px 70px #00000055;
     backdrop-filter: blur(15px);
-    box-shadow: 0 20px 60px rgba(0,0,0,.22);
-}
-
-.about-box h2 {
-    font-size: 35px;
-    margin-bottom: 22px;
 }
 
 .about-box h3 {
-    color: var(--light);
-    line-height: 1.9;
-    margin-bottom: 25px;
-    font-size: 17px;
+    color: var(--gold-light);
+    line-height: 2;
+    margin: 22px 0;
+    font-size: 16px;
 }
 
 .about-box p,
 .app-card p {
     color: var(--muted);
-    line-height: 1.9;
-    font-size: 15px;
+    line-height: 2;
+    font-size: 14px;
 }
 
 .about-box h4 {
-    font-size: 21px;
-    margin: 32px 0 20px;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin: 34px 0 22px;
+    color: var(--gold-light);
 }
 
 .skill-list {
@@ -198,376 +242,381 @@ section {
 }
 
 .skill-list span {
-    padding: 12px 17px;
+    padding: 11px 17px;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--light);
-    background: rgba(56,189,248,.06);
-    font-size: 13px;
+    border-radius: 4px;
+    color: var(--gold-light);
+    background: #d8b77a08;
+    font-size: 11px;
     font-weight: bold;
+    letter-spacing: .5px;
     transition: .3s;
 }
 
 .skill-list span:hover {
-    background: rgba(56,189,248,.16);
-    transform: translateY(-3px);
+    background: #d8b77a18;
+    border-color: var(--gold);
 }
 
 .app-card {
-    max-width: 540px;
-    padding: 38px 28px;
+    max-width: 530px;
+    transition: .35s;
+}
+
+.app-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
 }
 
 .app-icon {
     width: 90px;
     height: 90px;
-    margin: auto auto 23px;
-    border-radius: 24px;
-    background: linear-gradient(135deg, #087dff, #38d4ff);
+    margin: 0 auto 24px;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #96703c, #e5c58d);
     display: grid;
     place-items: center;
     font-size: 35px;
     font-weight: 900;
-    box-shadow: 0 0 35px #168fff55;
+    color: #17120a;
+    box-shadow: 0 0 35px #d8b77a22;
 }
 
 .app-card h3 {
-    font-size: 25px;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
+    font-size: 23px;
+    margin-bottom: 13px;
+    letter-spacing: 2px;
 }
 
-.portfolio-section {
-    text-align: center;
-}
-
-.portfolio-section h2 {
-    font-size: clamp(28px, 5vw, 36px);
-    margin-bottom: 14px;
-}
-
-.portfolio-subtitle {
-    color: var(--muted);
-    margin-bottom: 40px;
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-.portfolio-grid {
+.portfolio-grid,
+.photo-grid {
     max-width: 1050px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
 }
 
-.portfolio-card {
+.portfolio-card,
+.gallery-card {
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 7px;
     border: 1px solid var(--border);
     background: var(--card);
     transition: transform .35s, border-color .35s;
-    text-align: center;
 }
 
-.portfolio-card:hover {
+.portfolio-card:hover,
+.gallery-card:hover {
     transform: translateY(-7px);
-    border-color: var(--blue);
+    border-color: var(--gold);
 }
 
-.portfolio-card img {
+.portfolio-card img,
+.gallery-card img {
     width: 100%;
     height: 290px;
     object-fit: cover;
     display: block;
     cursor: zoom-in;
-    transition: transform .5s;
+    transition: transform .6s;
 }
 
-.portfolio-card:hover img {
-    transform: scale(1.035);
+.portfolio-card:hover img,
+.gallery-card:hover img {
+    transform: scale(1.045);
 }
 
-.portfolio-card p {
-    color: var(--light);
+.portfolio-card p,
+.gallery-card p {
+    color: var(--gold-light);
     font-weight: bold;
-    padding: 18px 10px;
-    font-size: 13px;
-    letter-spacing: 1px;
-}
-
-/* PHOTO VIEWER */
-
-.photo-viewer {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(0,0,0,.94);
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-}
-
-.photo-viewer.active {
-    display: flex;
-}
-
-.photo-viewer img {
-    max-width: 95%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 12px;
-    box-shadow: 0 0 40px #168fff33;
-}
-
-.close-viewer {
-    position: absolute;
-    top: 18px;
-    right: 25px;
-    border: none;
-    background: transparent;
-    color: white;
-    font-size: 42px;
-    cursor: pointer;
-    padding: 5px 12px;
+    padding: 17px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
 footer {
     text-align: center;
-    padding: 35px 15px;
-    border-top: 1px solid rgba(255,255,255,.09);
-    color: #8194ac;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    line-height: 1.8;
+    padding: 40px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 2.3;
 }
 
-@media (max-width: 600px) {
+.footer-name {
+    color: var(--gold-light);
+}
+
+/* Full screen photo viewer */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: rgba(0,0,0,.96);
+    backdrop-filter: blur(15px);
+}
+
+.lightbox.active {
+    display: flex;
+    animation: fadeIn .25s ease;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 5px;
+    box-shadow: 0 15px 60px #000;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #d8b77a18;
+    color: var(--gold-light);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media(max-width:600px) {
     header {
-        padding: 20px;
+        padding: 16px 14px;
+        justify-content: center;
     }
 
     .logo {
         font-size: 17px;
     }
 
-    section {
-        padding: 55px 20px;
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 10px;
     }
 
     .hero {
         min-height: 75vh;
+        padding: 65px 20px;
     }
 
-    .portfolio-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+    h1 {
+        letter-spacing: -1px;
     }
 
-    .portfolio-card img {
-        height: 260px;
+    section {
+        padding: 65px 20px;
     }
 
-    .about-box {
+    .about-box,
+    .app-card {
         padding: 32px 20px;
     }
 
-    .about-box h2 {
-        font-size: 30px;
+    .portfolio-grid,
+    .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
-    .skill-list span {
-        font-size: 12px;
+    .portfolio-card img,
+    .gallery-card img {
+        height: 260px;
+    }
+
+    .lightbox {
+        padding: 12px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 80vh;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
+@media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
         animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
-</style>
-</head>
-
-<body>
-
-<div class="background"></div>
-
-<header>
+</style></head><body><div class="background"></div><header>
     <div class="logo">RUPAM DAS <span>OFFICIAL</span></div>
-</header>
-
-<main>
-
-<div class="hero">
+    <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#apps">APPS</a>
+        <a href="#portfolio">PORTFOLIO</a>
+        <a href="#gallery">GALLERY</a>
+    </nav>
+</header><main><div class="hero">
     <img src="file_00000000320881fa9e71172e1c3fde5f.png"
-         class="profile-photo" alt="Rupam Das">
+         class="profile-photo" alt="Rupam Das"><div class="badge">OFFICIAL DEVELOPER WEBSITE</div>
 
-    <div class="badge">OFFICIAL DEVELOPER WEBSITE</div>
+<h1>WELCOME TO<br><span>RUPAM DAS</span></h1>
 
-    <h1>WELCOME TO<br><span>RUPAM DAS</span></h1>
+<p>
+    EXPLORE MY APPLICATIONS, PROJECTS AND
+    DIGITAL CREATIONS. EVERYTHING IN ONE PLACE.
+</p>
+
+<a href="#apps" class="button">EXPLORE MY APPS</a>
+
+</div><section class="about-section" id="about">
+    <div class="about-box">
+        <h2 class="section-title">ABOUT <span>ME</span></h2>    <h3>
+        RUPAM DAS<br>
+        Android App Developer • Web Developer<br>
+        Photo Editor • Video Editor<br>
+        Music Producer & Composer
+    </h3>
 
     <p>
-        EXPLORE MY APPLICATIONS, PROJECTS AND
-        DIGITAL CREATIONS. EVERYTHING IN ONE PLACE.
+        I am a passionate and creative individual with a strong
+        interest in technology, digital creativity, and music.
+        I develop Android applications and modern websites,
+        edit photos and videos, and produce original music.
+        I also compose and create complete songs, transforming
+        creative ideas into reality.
     </p>
 
-    <a href="#apps" class="button">EXPLORE MY APPS</a>
+    <h4>MY SKILLS & EXPERTISE</h4>
+
+    <div class="skill-list">
+        <span>Android App Development</span>
+        <span>Website Development</span>
+        <span>Photo Editing</span>
+        <span>Video Editing</span>
+        <span>Music Production</span>
+        <span>Song Composition</span>
+        <span>Complete Song Creation</span>
+    </div>
 </div>
 
-<section class="about-section" id="about">
-    <div class="about-box">
-        <h2>ABOUT <span>ME</span></h2>
-
-        <h3>
-            RUPAM DAS<br>
-            Android App Developer • Web Developer<br>
-            Photo Editor • Video Editor<br>
-            Music Producer & Composer
-        </h3>
-
-        <p>
-            I am a passionate and creative individual with a strong
-            interest in technology, digital creativity, and music.
-            I develop Android applications and modern websites,
-            edit photos and videos, and produce original music.
-            I also compose and create complete songs, transforming
-            creative ideas into reality.
-        </p>
-
-        <h4>MY SKILLS & EXPERTISE</h4>
-
-        <div class="skill-list">
-            <span>Android App Development</span>
-            <span>Website Development</span>
-            <span>Photo Editing</span>
-            <span>Video Editing</span>
-            <span>Music Production</span>
-            <span>Song Composition</span>
-            <span>Complete Song Creation</span>
-        </div>
-    </div>
-</section>
-
-<section id="apps">
+</section><section id="apps">
     <h2 class="section-title">MY <span>APPLICATIONS</span></h2>
+    <p class="section-subtitle">Explore my Android application</p><div class="app-card">
+    <div class="app-icon">AI</div>
 
-    <div class="app-card">
-        <div class="app-icon">AI</div>
+    <h3>APP IDENTIFIER</h3>
 
-        <h3>APP IDENTIFIER</h3>
-
-        <p>
-            DISCOVER AND EXPLORE THE APPLICATIONS
-            INSTALLED ON YOUR ANDROID DEVICE.
-        </p>
-
-        <a href="https://github.com/anitadasanita156-stack/App-Identifier/releases/download/v1.0/app-debug.apk"
-           class="button">
-           DOWNLOAD APK
-        </a>
-    </div>
-</section>
-
-<section class="portfolio-section" id="portfolio">
-    <h2>MY <span>CREATIVE PORTFOLIO</span></h2>
-
-    <p class="portfolio-subtitle">
-        A Collection of My Work, Creativity & Moments
-        <br>Tap Any Photo to View in Full Size
+    <p>
+        DISCOVER AND EXPLORE THE APPLICATIONS
+        INSTALLED ON YOUR ANDROID DEVICE.
     </p>
 
-    <div class="portfolio-grid">
-
-        <div class="portfolio-card">
-            <img src="1796483864008.jpg"
-                 alt="Rupam Das Portfolio Photo 1"
-                 class="clickable-photo">
-            <p>MY CREATIVE WORLD</p>
-        </div>
-
-        <div class="portfolio-card">
-            <img src="IMG_20261126_153939_394.jpg"
-                 alt="Rupam Das Portfolio Photo 2"
-                 class="clickable-photo">
-            <p>MY PERSONAL COLLECTION</p>
-        </div>
-
-        <div class="portfolio-card">
-            <img src="kapkap_20261111183518971_sys.jpg"
-                 alt="Rupam Das Portfolio Photo 3"
-                 class="clickable-photo">
-            <p>MY JOURNEY</p>
-        </div>
-
-        <div class="portfolio-card">
-            <img src="kapkap_20261011121806298_sys.jpg"
-                 alt="Rupam Das Portfolio Photo 4"
-                 class="clickable-photo">
-            <p>MY CREATIVE MOMENTS</p>
-        </div>
-
-    </div>
-</section>
-
-</main>
-
-<div class="photo-viewer" id="photoViewer"
-     role="dialog" aria-modal="true" aria-label="Full size photo viewer">
-
-    <button class="close-viewer" id="closeViewer"
-            type="button" aria-label="Close photo">&times;</button>
-
-    <img id="viewerImage" src="" alt="Full size portfolio photo">
+    <a href="https://github.com/anitadasanita156-stack/App-Identifier/releases/download/v1.0/app-debug.apk"
+       class="button">
+        DOWNLOAD APK
+    </a>
 </div>
 
-<footer>
-    © 2026 RUPAM DAS OFFICIAL<br><br>
-    DESIGNED & CREATED BY RUPAM DAS
-</footer>
+</section><section class="portfolio-section" id="portfolio">
+    <h2 class="section-title">MY <span>CREATIVE PORTFOLIO</span></h2>
+    <p class="section-subtitle">
+        A Collection of My Work, Creativity & Moments
+    </p><div class="portfolio-grid">
 
-<script>
-const viewer = document.getElementById("photoViewer");
-const viewerImage = document.getElementById("viewerImage");
-const closeButton = document.getElementById("closeViewer");
+    <div class="portfolio-card">
+        <img src="1796483864008.jpg" alt="Rupam Das Portfolio Photo 1" class="clickable-photo">
+        <p>MY CREATIVE WORLD</p>
+    </div>
 
-document.querySelectorAll(".clickable-photo").forEach(photo => {
-    photo.addEventListener("click", () => {
-        viewerImage.src = photo.src;
-        viewerImage.alt = photo.alt;
-        viewer.classList.add("active");
+    <div class="portfolio-card">
+        <img src="IMG_20261126_153939_394.jpg" alt="Rupam Das Portfolio Photo 2" class="clickable-photo">
+        <p>MY PERSONAL COLLECTION</p>
+    </div>
+
+    <div class="portfolio-card">
+        <img src="kapkap_20261111183518971_sys.jpg" alt="Rupam Das Portfolio Photo 3" class="clickable-photo">
+        <p>MY JOURNEY</p>
+    </div>
+
+    <div class="portfolio-card">
+        <img src="kapkap_20261011121806298_sys.jpg" alt="Rupam Das Portfolio Photo 4" class="clickable-photo">
+        <p>MY CREATIVE MOMENTS</p>
+    </div>
+
+</div>
+
+</section><section class="photo-gallery" id="gallery">
+    <h2 class="section-title">MY <span>PHOTO GALLERY</span></h2>
+    <p class="section-subtitle">A glimpse into my personal collection</p><div class="photo-grid">
+
+    <div class="gallery-card">
+        <img src="20261204_104805.jpg" alt="Rupam Das Gallery Photo 1" class="clickable-photo">
+        <p>PERSONAL COLLECTION</p>
+    </div>
+
+    <div class="gallery-card">
+        <img src="kapkap_20261201184742881_sys.jpg" alt="Rupam Das Gallery Photo 2" class="clickable-photo">
+        <p>CREATIVE MOMENTS</p>
+    </div>
+
+</div>
+
+</section></main><footer>
+    © 2026 RUPAM DAS OFFICIAL<br>
+    <span class="footer-name">DEVELOPED BY RUPAM DAS</span>
+</footer><div class="lightbox" id="lightbox" role="dialog"
+     aria-modal="true" aria-label="Enlarged photo">
+    <button class="lightbox-close" id="lightboxClose"
+            type="button" aria-label="Close image">&times;</button>
+    <img src="" alt="Enlarged photo" id="lightboxImage">
+</div><script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const closeButton = document.getElementById("lightboxClose");
+
+document.querySelectorAll(".clickable-photo").forEach(function(photo) {
+    photo.addEventListener("click", function() {
+        lightboxImage.src = photo.src;
+        lightboxImage.alt = photo.alt;
+        lightbox.classList.add("active");
         document.body.style.overflow = "hidden";
         closeButton.focus();
     });
 });
 
-function closePhotoViewer() {
-    viewer.classList.remove("active");
-    viewerImage.src = "";
+function closeLightbox() {
+    lightbox.classList.remove("active");
+    lightboxImage.src = "";
     document.body.style.overflow = "";
 }
 
-closeButton.addEventListener("click", closePhotoViewer);
+closeButton.addEventListener("click", closeLightbox);
 
-viewer.addEventListener("click", event => {
-    if (event.target === viewer) {
-        closePhotoViewer();
+lightbox.addEventListener("click", function(event) {
+    if (event.target === lightbox) {
+        closeLightbox();
     }
 });
 
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && viewer.classList.contains("active")) {
-        closePhotoViewer();
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && lightbox.classList.contains("active")) {
+        closeLightbox();
     }
 });
-</script>
-
-</body>
+</script></body>
 </html>
-
