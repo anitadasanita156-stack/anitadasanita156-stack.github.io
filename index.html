@@ -23,9 +23,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: Arial, sans-serif;
@@ -77,9 +75,7 @@ header {
     letter-spacing: 2px;
 }
 
-.logo span {
-    color: var(--gold);
-}
+.logo span { color: var(--gold); }
 
 nav {
     display: flex;
@@ -96,9 +92,7 @@ nav a {
     transition: .3s;
 }
 
-nav a:hover {
-    color: var(--gold-light);
-}
+nav a:hover { color: var(--gold-light); }
 
 .hero {
     min-height: 85vh;
@@ -191,9 +185,7 @@ section {
     margin-bottom: 15px;
 }
 
-.section-title span {
-    color: var(--gold);
-}
+.section-title span { color: var(--gold); }
 
 .section-subtitle {
     text-align: center;
@@ -318,9 +310,7 @@ footer {
     line-height: 2.3;
 }
 
-.footer-name {
-    color: var(--gold-light);
-}
+.footer-name { color: var(--gold-light); }
 
 /* APPS POPUP */
 
@@ -363,9 +353,7 @@ footer {
     letter-spacing: 2px;
 }
 
-.apps-modal-title span {
-    color: var(--gold);
-}
+.apps-modal-title span { color: var(--gold); }
 
 .apps-modal-subtitle {
     text-align: center;
@@ -405,13 +393,14 @@ footer {
 }
 
 .app-icon {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     margin: 0 auto 24px;
-    border-radius: 19px;
+    border-radius: 22px;
     overflow: hidden;
     border: 1px solid var(--border);
-    box-shadow: 0 0 35px #d8b77a22;
+    box-shadow: 0 0 35px #d8b77a33;
+    background: #090909;
 }
 
 .app-icon img {
@@ -496,35 +485,25 @@ footer {
         justify-content: center;
     }
 
-    .logo {
-        font-size: 17px;
-    }
+    .logo { font-size: 17px; }
 
     nav {
         justify-content: center;
         gap: 15px;
     }
 
-    nav a {
-        font-size: 10px;
-    }
+    nav a { font-size: 10px; }
 
     .hero {
         min-height: 75vh;
         padding: 65px 20px;
     }
 
-    h1 {
-        letter-spacing: -1px;
-    }
+    h1 { letter-spacing: -1px; }
 
-    section {
-        padding: 65px 20px;
-    }
+    section { padding: 65px 20px; }
 
-    .about-box {
-        padding: 32px 20px;
-    }
+    .about-box { padding: 32px 20px; }
 
     .portfolio-grid,
     .photo-grid {
@@ -537,9 +516,7 @@ footer {
         height: 260px;
     }
 
-    .lightbox {
-        padding: 12px;
-    }
+    .lightbox { padding: 12px; }
 
     .lightbox img {
         max-width: 100%;
@@ -559,17 +536,16 @@ footer {
     }
 }
 </style></head><body><div class="background"></div><header>
-    <div class="logo">RUPAM DAS <span>OFFICIAL</span></div><nav>
-    <a href="#about">ABOUT</a>
-    <a href="#" class="open-apps">APPS</a>
-    <a href="#portfolio">PORTFOLIO</a>
-    <a href="#gallery">GALLERY</a>
-</nav>
-
-</header><main><div class="hero"><img src="file_00000000320881fa9e71172e1c3fde5f.png"
-     class="profile-photo" alt="Rupam Das">
-
-<div class="badge">OFFICIAL DEVELOPER WEBSITE</div>
+    <div class="logo">RUPAM DAS <span>OFFICIAL</span></div>
+    <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#" class="open-apps">APPS</a>
+        <a href="#portfolio">PORTFOLIO</a>
+        <a href="#gallery">GALLERY</a>
+    </nav>
+</header><main><div class="hero">
+    <img src="file_00000000320881fa9e71172e1c3fde5f.png"
+         class="profile-photo" alt="Rupam Das"><div class="badge">OFFICIAL DEVELOPER WEBSITE</div>
 
 <h1>WELCOME TO<br><span>RUPAM DAS</span></h1>
 
@@ -580,9 +556,8 @@ footer {
 
 <a href="#" class="button open-apps">EXPLORE MY APPS</a>
 
-</div><section class="about-section" id="about"><div class="about-box">
-
-    <h2 class="section-title">ABOUT <span>ME</span></h2>
+</div><section class="about-section" id="about">
+    <div class="about-box">    <h2 class="section-title">ABOUT <span>ME</span></h2>
 
     <h3>
         RUPAM DAS<br>
@@ -680,7 +655,7 @@ footer {
     <div class="app-card">
 
         <div class="app-icon">
-            <img src="app-identifier-icon.png" alt="App Identifier Logo">
+            <img src="1000061484.png" alt="App Identifier Logo">
         </div>
 
         <h3>APP IDENTIFIER</h3>
@@ -696,7 +671,6 @@ footer {
         </a>
 
     </div>
-
 </div>
 
 </div><!-- FULL SCREEN PHOTO VIEWER --><div class="lightbox" id="lightbox" role="dialog"
@@ -779,4 +753,4 @@ document.addEventListener("keydown", function(event) {
 });
 
 </script></body>
-</html>
+                                </html>
